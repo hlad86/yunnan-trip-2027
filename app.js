@@ -6,7 +6,8 @@
   "use strict";
 
   const DATA = window.YUNNAN_DATA;
-  const STORAGE_KEY = "yunnan2027_state_v2";
+  const STORAGE_KEY = "yunnan2027_state_v3";
+  const PREV_STORAGE_KEY = "yunnan2027_state_v2";
 
   const CAT_COLORS = {
     flight: "#5E3F8A",
@@ -79,6 +80,21 @@
           return Object.assign(base, parsed, {
             budgetRows: Array.isArray(parsed.budgetRows) && parsed.budgetRows.length === 8 ? parsed.budgetRows : base.budgetRows,
             splitItems: Array.isArray(parsed.splitItems) ? parsed.splitItems : base.splitItems
+          });
+        }
+      }
+      // Migrate user preferences/checklist/notes from v2 while refreshing synced Sheet budget & split
+      const prevRaw = localStorage.getItem(PREV_STORAGE_KEY);
+      if (prevRaw) {
+        const prev = JSON.parse(prevRaw);
+        if (prev && typeof prev === "object") {
+          return Object.assign(base, {
+            lang: prev.lang || base.lang,
+            theme: prev.theme || base.theme,
+            rmbRate: prev.rmbRate || base.rmbRate,
+            thbRate: prev.thbRate || base.thbRate,
+            checklist: prev.checklist || base.checklist,
+            dayNotes: prev.dayNotes || base.dayNotes
           });
         }
       }
@@ -743,9 +759,11 @@
       state.budgetMode = state.budgetMode === "sheet" ? "realistic" : "sheet";
       saveState();
       renderOverview();
+      const sT = computeBudgetTotals("sheet");
+      const rT = computeBudgetTotals("realistic");
       toast(state.budgetMode === "realistic"
-        ? (bm ? "Mod Realistik: RM8,535 (RM4,267.50/pax)" : "Realistic Mode: RM8,535 (RM4,267.50/pax)")
-        : (bm ? "Mod Sheet Asal: RM7,155 (RM3,577.50/pax)" : "Sheet Exact: RM7,155 (RM3,577.50/pax)"));
+        ? (bm ? `Mod Realistik: ${fmtRM(rT.grand)} (${fmtRM(rT.perPax)}/pax)` : `Realistic Mode: ${fmtRM(rT.grand)} (${fmtRM(rT.perPax)}/pax)`)
+        : (bm ? `Mod Sheet Asal: ${fmtRM(sT.grand)} (${fmtRM(sT.perPax)}/pax)` : `Sheet Exact: ${fmtRM(sT.grand)} (${fmtRM(sT.perPax)}/pax)`));
     });
   }
 
@@ -942,10 +960,10 @@
             <div>
               <div class="card-kicker">${bm ? "Analisis Kewangan (2 Pax)" : "Financial Tracker (2 Pax)"}</div>
               <h1 class="card-title">${bm ? "Bajet Keseluruhan & Kalkulator Kongsi Hafizul–Sani" : "Trip Budget & Hafizul–Sani Split Ledger"}</h1>
-              <p class="card-desc">${bm ? "Banding angka tepat Google Sheet (RM7,155) dengan mod Realistik (makanan halal penuh, brosur JDSM/TLG, e-SIM & insurans)." : "Compare exact Google Sheet total (RM7,155) against Realistic mode (full halal food, brochure JDSM/TLG, e-SIM & insurance)."}</p>
+              <p class="card-desc">${bm ? "Banding angka tepat Google Sheet (RM7,485) dengan mod Realistik (makanan halal penuh, brosur JDSM/TLG, e-SIM & insurans)." : "Compare exact Google Sheet total (RM7,485) against Realistic mode (full halal food, brochure JDSM/TLG, e-SIM & insurance)."}</p>
             </div>
             <div class="segmented" role="group" aria-label="${bm ? "Mod Bajet" : "Budget Mode"}">
-              <button type="button" class="seg-btn ${state.budgetMode === "sheet" ? "active" : ""}" data-budget-mode="sheet">${bm ? "Angka Sheet (RM7,155)" : "Sheet Exact (RM7,155)"}</button>
+              <button type="button" class="seg-btn ${state.budgetMode === "sheet" ? "active" : ""}" data-budget-mode="sheet">${bm ? "Angka Sheet (RM7,485)" : "Sheet Exact (RM7,485)"}</button>
               <button type="button" class="seg-btn ${state.budgetMode === "realistic" ? "active" : ""}" data-budget-mode="realistic">${bm ? "Realistik + Brosur" : "Realistic + Brochures"}</button>
             </div>
           </div>
@@ -975,7 +993,7 @@
 
           <div class="tip-callout alert-info" style="margin-top:14px">
             <span aria-hidden="true">ℹ️</span>
-            <div><strong>${bm ? "Nota Audit Hotel:" : "Hotel Audit Note:"}</strong> ${bm ? "Baris bajet hotel Sheet (H0, H1, H3, H4, H6) berjumlah RM690 — separuh daripada resit sebenar Hafizul RM1,380! Jika dikira penuh 2 pax (+RM690), jumlah realistik ialah RM9,225 (RM4,612.50/pax)." : "Sheet hotel budget rows (D0, D1, D3, D4, D6) sum to RM690 — half of Hafizul's RM1,380 paid receipts! If normalized (+RM690), realistic total is RM9,225 (RM4,612.50/pax)."}</div>
+            <div><strong>${bm ? "Nota Audit Hotel:" : "Hotel Audit Note:"}</strong> ${bm ? "Baris bajet bagi 4 hotel yang sudah dibayar (H0, H1, H3, H4, H6) berjumlah RM650 (+ RM250 Dali & Shangri-La belum tempah = RM900) — separuh resit sebenar Hafizul RM1,300! Jika dikira penuh 2 pax (+RM650), jumlah realistik ialah RM9,195 (RM4,597.50/pax)." : "Sheet budget rows for the 4 paid hotels (D0, D1, D3, D4, D6) sum to RM650 (+ RM250 pending Dali & Shangri-La = RM900) — half of Hafizul's RM1,300 receipts! If normalized (+RM650), realistic total is RM9,195 (RM4,597.50/pax)."}</div>
           </div>
         </section>
 
@@ -1780,11 +1798,11 @@
 
       const sheetT = computeBudgetTotals("sheet");
       checks.sheetGrandTotal = sheetT.grand;
-      checks.sheetTotalAccurate = Math.abs(sheetT.grand - 7155) < 0.01;
+      checks.sheetTotalAccurate = Math.abs(sheetT.grand - 7485) < 0.01;
       const sp = computeSplitTotals();
       checks.hafizulPaid = sp.hafizulPaid;
       checks.saniOwes = sp.saniOwesHafizul;
-      checks.splitAccurate = Math.abs(sp.hafizulPaid - 1380) < 0.01 && Math.abs(sp.saniOwesHafizul - 690) < 0.01;
+      checks.splitAccurate = Math.abs(sp.hafizulPaid - 1300) < 0.01 && Math.abs(sp.saniOwesHafizul - 650) < 0.01;
       checks.discrepancyCount = DATA.discrepancies.length;
 
       const viewOverflows = {};
@@ -1807,10 +1825,10 @@
       const realT = computeBudgetTotals("realistic");
       checks.realisticGrandTotal = realT.grand;
       checks.realisticPerPax = realT.perPax;
-      checks.realisticAccurate = Math.abs(realT.grand - 8535) < 0.01;
+      checks.realisticAccurate = Math.abs(realT.grand - 8545) < 0.01;
 
       setView("advisor", { noScroll: true });
-      checks.advisorMatchesRealistic = document.getElementById("view-advisor").textContent.includes("RM4,267.50");
+      checks.advisorMatchesRealistic = document.getElementById("view-advisor").textContent.includes("RM4,272.50");
 
       setView("halal", { noScroll: true });
       checks.halalTypeFilterExists = !!document.querySelector('[data-htype="mosque"]');
