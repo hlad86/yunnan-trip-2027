@@ -603,61 +603,10 @@
           `).join("")}
         </div>
 
-        <!-- Interactive Map & City Spotlight -->
-        <div class="grid-map">
-          <section class="card">
-            <div class="card-head">
-              <div>
-                <div class="card-kicker">${bm ? "Peta Interaktif" : "Interactive Route"}</div>
-                <h2 class="card-title">${bm ? "Laluan Kembara 8 Hari (KLIA → Shangri-La)" : "8-Day Journey Map (KLIA → Shangri-La)"}</h2>
-                <p class="card-desc">${bm ? "Klik mana-mana bandar pada peta untuk info pantas, atau mainkan urutan perjalanan." : "Click any city pin for quick stats, or step through the journey."}</p>
-              </div>
-              <div class="journey-controls">
-                <button type="button" class="btn-secondary btn-sm" id="btn-play-journey">${bm ? `▶ Mainkan ${dayPrefix()}0→${dayPrefix()}7` : `▶ Play ${dayPrefix()}0→${dayPrefix()}7`}</button>
-              </div>
-            </div>
-            <div class="map-shell">${renderRouteMapSvg()}</div>
-            <div class="route-legend">
-              <span class="legend-item"><span class="legend-dash" style="border-top-color:#5E3F8A"></span>${bm ? "Penerbangan (TG)" : "Flight (TG)"}</span>
-              <span class="legend-item"><span class="legend-line" style="background:#0B6E6C"></span>${bm ? "Bullet Train (CRH)" : "Bullet Train (CRH)"}</span>
-              <span class="legend-item"><span class="legend-line" style="background:none;border-top:2px dotted #9E630F;height:0"></span>${bm ? "Private Tour MPV" : "Private Tour MPV"}</span>
-            </div>
-          </section>
-
-          <section class="card map-city-detail">
-            <div>
-              <div class="card-kicker">${bm ? "Destinasi Dipilih" : "Selected Destination"}</div>
-              <div class="city-spotlight">
-                <h3 class="card-title">${escapeHtml(selCity.name)} <span class="city-zh">${escapeHtml(selCity.zh)}</span></h3>
-                <p style="font-size:0.84rem;color:var(--ink-muted);margin-top:3px">${escapeHtml(t(selCity.role))}</p>
-                <div class="mini-stat-row">
-                  <div class="mini-stat"><div class="mini-stat-k">${bm ? "Altitud" : "Altitude"}</div><div class="mini-stat-v">${escapeHtml(selCity.alt)}</div></div>
-                  <div class="mini-stat"><div class="mini-stat-k">${bm ? "Suhu Mei" : "May Temp"}</div><div class="mini-stat-v">${escapeHtml(selCity.temp)}</div></div>
-                  <div class="mini-stat"><div class="mini-stat-k">${bm ? "Malam" : "Nights"}</div><div class="mini-stat-v">${escapeHtml(selCity.nights)}</div></div>
-                </div>
-                <p style="font-size:0.85rem;color:var(--ink-secondary);margin-top:12px"><strong>${bm ? "Tarikan Utama:" : "Highlights:"}</strong> ${escapeHtml(t(selCity.highlight))}</p>
-                ${selCity.addrZh ? `
-                  <div class="addr-copy-strip">
-                    <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><strong>Didi:</strong> ${escapeHtml(selCity.addrZh)}</span>
-                    <button type="button" class="btn-secondary btn-sm" data-copy-val="${escapeHtml(selCity.addrZh)}">${bm ? "Salin" : "Copy"}</button>
-                  </div>
-                ` : ""}
-                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
-                  ${selCity.days.map(dn => `<button type="button" class="btn-primary btn-sm" data-jump-day="${dn}">${bm ? "Buka" : "Open"} ${dayPrefix()}${dn} (${DATA.days[dn].dateLabel.replace("Mei", bm ? "Mei" : "May")})</button>`).join("")}
-                </div>
-              </div>
-            </div>
-
-            <div class="tip-callout alert-info">
-              <span aria-hidden="true" style="font-size:1.15rem">💡</span>
-              <div>
-                <strong>${bm ? "Status Tempahan Hotel (4/6):" : "Hotel Booking Status (4/6):"}</strong>
-                ${bm ? "Al Meroz (BKK), Kunming 1, Lijiang (2M) & Kunming 2 telah dibayar oleh Hafizul. Segera tempah " : "Al Meroz (BKK), Kunming 1, Lijiang (2N) & Kunming 2 are paid by Hafizul. Still pending: "}
-                <strong>Dali Huajian Lianju (${bm ? "21 Mei" : "21 May"})</strong> &amp; <strong>Shangri-La (${bm ? "24 Mei" : "24 May"})</strong>!
-              </div>
-            </div>
-          </section>
-        </div>
+        <!-- Full-Width Interactive 3D Map Studio -->
+        <section class="card" id="map3d-card">
+          <div id="map3d-mount"></div>
+        </section>
 
         <!-- Altitude & AMS Profile -->
         <section class="card">
@@ -733,11 +682,17 @@
     const root = document.getElementById("view-overview");
     root.innerHTML = html;
 
-    root.querySelectorAll("[data-city-id]").forEach(el => {
-      const pick = () => { state.selectedCity = el.getAttribute("data-city-id"); saveState(); renderOverview(); };
-      el.addEventListener("click", pick);
-      el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
-    });
+    // Mount Dual-Engine 3D Map Studio
+    if (window.YUNNAN_MAP3D) {
+      window.YUNNAN_MAP3D.mount(document.getElementById("map3d-mount"), {
+        getLang: () => state.lang,
+        getTheme: () => state.theme,
+        onJumpDay: dn => setView("itinerary", { day: dn }),
+        onCopy: copyText,
+        onToast: toast
+      });
+    }
+
     root.querySelectorAll("[data-jump-day]").forEach(el => {
       el.addEventListener("click", () => setView("itinerary", { day: Number(el.getAttribute("data-jump-day")) }));
     });
@@ -846,6 +801,7 @@
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
               <span class="badge badge-jade">${state.budgetMode === "realistic" ? (bm ? "Realistik:" : "Realistic:") : (bm ? "Bajet Sheet:" : "Sheet Budget:")} ${fmtRM(daySum)}</span>
+              <button type="button" class="btn-secondary btn-sm" id="btn-view-day-3d">⛰️ ${bm ? "Lihat di Peta 3D" : "View on 3D Map"}</button>
               ${d.specialAction ? `<button type="button" class="btn-secondary btn-sm" data-open-special="${d.specialAction.id}">${escapeHtml(t(d.specialAction.label))}</button>` : ""}
               <button type="button" class="btn-ghost btn-sm" id="btn-prev-day" ${d.dayNum === 0 ? "disabled" : ""}>← ${dayPrefix()}${Math.max(0, d.dayNum - 1)}</button>
               <button type="button" class="btn-ghost btn-sm" id="btn-next-day" ${d.dayNum === 7 ? "disabled" : ""}>${dayPrefix()}${Math.min(7, d.dayNum + 1)} →</button>
@@ -935,6 +891,13 @@
     if (next) next.addEventListener("click", () => { if (state.activeDay < 7) { state.activeDay++; saveState(); renderItinerary(); } });
     const noteEl = document.getElementById("day-note-input");
     if (noteEl) noteEl.addEventListener("input", () => { state.dayNotes[noteKey] = noteEl.value; saveState(); });
+    const v3dBtn = document.getElementById("btn-view-day-3d");
+    if (v3dBtn) v3dBtn.addEventListener("click", () => {
+      setView("overview", { noScroll: true });
+      if (window.YUNNAN_MAP3D) window.YUNNAN_MAP3D.focusDay(d.dayNum);
+      const card = document.getElementById("map3d-card");
+      if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
     root.querySelectorAll("[data-open-special]").forEach(btn => {
       btn.addEventListener("click", () => openSpecialRouteModal(btn.getAttribute("data-open-special")));
     });
@@ -1663,6 +1626,7 @@
     document.getElementById("btn-theme").addEventListener("click", () => {
       state.theme = state.theme === "dark" ? "light" : "dark";
       saveState(); applyThemeAndLang();
+      if (window.YUNNAN_MAP3D) window.YUNNAN_MAP3D.refreshTheme();
     });
 
     // Ensure ALL 6 tabs are populated before printing so PDF never has blank pages!
@@ -1783,6 +1747,9 @@
     if (p.has("view")) state.view = p.get("view");
     applyThemeAndLang();
     setView(state.view, { noScroll: true });
+    if (p.has("preset") && window.YUNNAN_MAP3D) {
+      window.YUNNAN_MAP3D.applyPreset(p.get("preset"), true);
+    }
     if (p.has("card")) openFlashcardModal(Number(p.get("card")) || 0);
     if (p.get("selftest") === "1") setTimeout(runSelfTest, 80);
   }
@@ -1858,7 +1825,9 @@
       state.view = "overview"; renderOverview();
       const kpiT = document.getElementById("kpi-toggle-budget");
       checks.overviewKpiToggleExists = !!kpiT;
-      checks.passed = checks.sheetTotalAccurate && checks.splitAccurate && checks.allViewsFit && checks.day4Rendered && checks.realisticAccurate && checks.advisorMatchesRealistic && checks.halalTypeFilterExists && checks.printAllViewsPopulated && checks.flashcardNextIndex && checks.enSwitchWorks && checks.overviewKpiToggleExists && errors.length === 0;
+      checks.map3dStats = window.YUNNAN_MAP3D ? window.YUNNAN_MAP3D.getStats() : null;
+      checks.map3dOk = !!(checks.map3dStats && checks.map3dStats.pois === 28 && checks.map3dStats.presets === 7 && checks.map3dStats.canvasOk);
+      checks.passed = checks.sheetTotalAccurate && checks.splitAccurate && checks.allViewsFit && checks.day4Rendered && checks.realisticAccurate && checks.advisorMatchesRealistic && checks.halalTypeFilterExists && checks.printAllViewsPopulated && checks.flashcardNextIndex && checks.enSwitchWorks && checks.overviewKpiToggleExists && checks.map3dOk && errors.length === 0;
       checks.errors = errors;
       window.onerror = origErr;
     } catch (err) {
