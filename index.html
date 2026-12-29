@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="ms" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Kembara Yunnan &amp; Shangri-La 2027 — Perancang Perjalanan Interaktif Mesra Muslim untuk Hafizul &amp; Sani (19–26 Mei 2027). 100% luar talian.">
+  <title>Kembara Yunnan &amp; Shangri-La 2027 · Hafizul &amp; Sani</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skipToMain">Langkau ke kandungan utama</a>
+
+  <!-- Top Utility Header -->
+  <header class="app-header" role="banner">
+    <div class="header-inner">
+      <div class="brand-group">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="38" height="38" fill="none">
+            <rect width="40" height="40" rx="11" fill="url(#emblemGrad)"/>
+            <path d="M5 29L14.5 13L21 23L26 16L35 29H5Z" fill="#FFFFFF" fill-opacity="0.92"/>
+            <path d="M14.5 13L17.4 17.8L14.5 16.3L11.7 18L14.5 13Z" fill="#D4F0EE"/>
+            <path d="M26 16L28.6 19.6L26 18.4L23.5 19.8L26 16Z" fill="#D4F0EE"/>
+            <circle cx="29.5" cy="10.5" r="3" fill="#F6C967"/>
+            <defs>
+              <linearGradient id="emblemGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#0D7A78"/>
+                <stop offset="1" stop-color="#1B4D7E"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <span class="brand-title" data-i18n="brandTitle">Kembara Yunnan 2027</span>
+            <span class="offline-pill" title="Berfungsi tanpa internet di China">
+              <span class="dot-live" aria-hidden="true"></span>
+              <span data-i18n="offlineBadge">Luar Talian</span>
+            </span>
+          </div>
+          <p class="brand-sub" data-i18n="brandSub">Kunming · Dali · Lijiang · JDSM · Shangri-La · 19–26 Mei 2027 · Hafizul &amp; Sani</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="countdown-chip" id="countdown-chip" aria-live="polite">
+          <span class="countdown-num" id="countdown-days">—</span>
+          <span class="countdown-label" data-i18n="daysToGo">hari lagi</span>
+        </div>
+
+        <button type="button" class="ctrl-btn" id="btn-lang" aria-label="Tukar bahasa / Switch language">
+          <span class="lang-pill active-lang" data-lang-ind="bm">BM</span>
+          <span class="lang-sep">/</span>
+          <span class="lang-pill" data-lang-ind="en">EN</span>
+        </button>
+
+        <button type="button" class="ctrl-btn icon-btn" id="btn-theme" aria-label="Tukar tema gelap / cerah" title="Tema Gelap / Cerah">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/>
+          </svg>
+        </button>
+
+        <button type="button" class="ctrl-btn print-btn" id="btn-print" aria-label="Cetak atau simpan PDF">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+            <rect x="6" y="14" width="12" height="8"/>
+          </svg>
+          <span class="hide-sm" data-i18n="printBtn">Cetak PDF</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Desktop Primary Navigation Tabs -->
+    <nav class="desktop-nav" aria-label="Navigasi utama">
+      <div class="nav-inner" role="tablist">
+        <button type="button" class="nav-tab active" role="tab" aria-selected="true" data-view="overview">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3V6z"/><path d="M9 3v15M15 6v15"/></svg>
+          <span data-i18n="navOverview">Ringkasan &amp; Peta</span>
+        </button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-view="itinerary">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>
+          <span data-i18n="navItinerary">Itinerari</span>
+        </button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-view="budget">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          <span data-i18n="navBudget">Bajet &amp; Kongsi</span>
+        </button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-view="halal">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10A4 4 0 0 1 12 2z"/><path d="M16 6l1 2 2 1-2 1-1 2-1-2-2-1 2-1 1-2z"/></svg>
+          <span data-i18n="navHalal">Halal &amp; Kad Cina</span>
+        </button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-view="prep">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span data-i18n="navPrep">Persediaan</span>
+        </button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-view="advisor">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
+          <span data-i18n="navAdvisor">Nasihat &amp; SOS</span>
+          <span class="nav-badge" id="alert-count-badge">7</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Workspace -->
+  <main id="main-content" class="main-container" tabindex="-1">
+    <section id="view-overview" class="view-panel active" role="tabpanel" aria-label="Ringkasan dan Peta"></section>
+    <section id="view-itinerary" class="view-panel" role="tabpanel" aria-label="Itinerari Harian"></section>
+    <section id="view-budget" class="view-panel" role="tabpanel" aria-label="Bajet dan Kongsi Kos"></section>
+    <section id="view-halal" class="view-panel" role="tabpanel" aria-label="Halal dan Kad Cina"></section>
+    <section id="view-prep" class="view-panel" role="tabpanel" aria-label="Persediaan dan Senarai Semak"></section>
+    <section id="view-advisor" class="view-panel" role="tabpanel" aria-label="Nasihat dan Kecemasan"></section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <strong data-i18n="footerTitle">Kembara Yunnan &amp; Shangri-La 2027</strong>
+        <span data-i18n="footerMeta"> · Sumber disahkan dari Google Sheet, MANA PDF &amp; Trip.com PDF · 100% luar talian &amp; tiada CDN luaran</span>
+      </div>
+      <div class="footer-actions">
+        <button type="button" class="link-btn" id="btn-export-json" data-i18n="exportJson">Eksport Data JSON</button>
+        <label class="link-btn" for="input-import-json" data-i18n="importJson">Import JSON</label>
+        <input type="file" id="input-import-json" accept="application/json" hidden>
+        <button type="button" class="link-btn danger-link" id="btn-reset-data" data-i18n="resetData">Set Semula Asal</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bottom Navigation -->
+  <nav class="mobile-nav" aria-label="Navigasi mudah alih">
+    <button type="button" class="mob-tab active" data-view="overview">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3V6z"/></svg>
+      <span data-i18n="mobOverview">Peta</span>
+    </button>
+    <button type="button" class="mob-tab" data-view="itinerary">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      <span data-i18n="mobItinerary">Hari</span>
+    </button>
+    <button type="button" class="mob-tab" data-view="budget">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      <span data-i18n="mobBudget">Bajet</span>
+    </button>
+    <button type="button" class="mob-tab" data-view="halal">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10A4 4 0 0 1 12 2z"/></svg>
+      <span data-i18n="mobHalal">Halal</span>
+    </button>
+    <button type="button" class="mob-tab" data-view="prep">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span data-i18n="mobPrep">Semak</span>
+    </button>
+    <button type="button" class="mob-tab" data-view="advisor">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
+      <span data-i18n="mobAdvisor">SOS</span>
+    </button>
+  </nav>
+
+  <!-- Native Dialog: High-Contrast Chinese Taxi / Halal Flashcard -->
+  <dialog id="flashcard-dialog" class="modal-dialog flashcard-modal" aria-labelledby="fc-modal-title">
+    <div class="dialog-head">
+      <div>
+        <span class="fc-cat-badge" id="fc-modal-cat">Halal</span>
+        <h2 id="fc-modal-title" class="dialog-title">Kad Komunikasi Cina</h2>
+      </div>
+      <button type="button" class="close-btn" data-close-dialog="flashcard-dialog" aria-label="Tutup">×</button>
+    </div>
+    <div class="fc-display-box">
+      <p class="fc-zh-hero" id="fc-modal-zh">清真</p>
+      <p class="fc-pinyin" id="fc-modal-pinyin">Qīng zhēn</p>
+      <p class="fc-meaning" id="fc-modal-meaning"></p>
+      <p class="fc-note" id="fc-modal-note"></p>
+    </div>
+    <div class="fc-modal-actions">
+      <button type="button" class="btn-secondary" id="fc-prev">← <span data-i18n="prev">Sebelum</span></button>
+      <button type="button" class="btn-secondary" id="fc-speak" title="Sebutan Mandarin luar talian">🔊 <span data-i18n="speakZh">Sebut</span></button>
+      <button type="button" class="btn-primary" id="fc-copy">
+        <span data-i18n="copyZh">Salin Teks Cina</span>
+      </button>
+      <button type="button" class="btn-secondary" id="fc-next"><span data-i18n="next">Seterusnya</span> →</button>
+    </div>
+    <p class="fc-counter" id="fc-modal-counter">1 / 14</p>
+  </dialog>
+
+  <!-- Native Dialog: Alternative Route / Citywalk Drawer -->
+  <dialog id="route-dialog" class="modal-dialog wide-dialog" aria-labelledby="route-modal-title">
+    <div class="dialog-head">
+      <div>
+        <span class="fc-cat-badge badge-cobalt" id="route-modal-badge">Laluan Alternatif</span>
+        <h2 id="route-modal-title" class="dialog-title">Jadual Alternatif</h2>
+      </div>
+      <button type="button" class="close-btn" data-close-dialog="route-dialog" aria-label="Tutup">×</button>
+    </div>
+    <div id="route-modal-body" class="dialog-body"></div>
+  </dialog>
+
+  <!-- Native Dialog: Add Custom Expense / Settlement -->
+  <dialog id="expense-dialog" class="modal-dialog" aria-labelledby="expense-modal-title">
+    <div class="dialog-head">
+      <h2 id="expense-modal-title" class="dialog-title" data-i18n="addExpenseTitle">Tambah Perbelanjaan / Bayaran</h2>
+      <button type="button" class="close-btn" data-close-dialog="expense-dialog" aria-label="Tutup">×</button>
+    </div>
+    <form id="expense-form" class="modal-form">
+      <div class="form-row">
+        <label for="exp-label" data-i18n="expLabel">Penerangan</label>
+        <input id="exp-label" name="label" type="text" required maxlength="80" placeholder="cth: Hotel Dali Huajian Lianju">
+      </div>
+      <div class="form-grid-2">
+        <div class="form-row">
+          <label for="exp-day" data-i18n="expDay">Hari</label>
+          <select id="exp-day" name="day">
+            <option value="0">H0 · 19 Mei (BKK)</option>
+            <option value="1">H1 · 20 Mei (KMG)</option>
+            <option value="2">H2 · 21 Mei (Dali)</option>
+            <option value="3">H3 · 22 Mei (Lijiang)</option>
+            <option value="4">H4 · 23 Mei (JDSM)</option>
+            <option value="5">H5 · 24 Mei (Shangri-La)</option>
+            <option value="6">H6 · 25 Mei (KMG)</option>
+            <option value="7">H7 · 26 Mei (KUL)</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="exp-cat" data-i18n="expCat">Kategori</label>
+          <select id="exp-cat" name="category">
+            <option value="hotel">Hotel</option>
+            <option value="flight">Flight</option>
+            <option value="transport">Transport</option>
+            <option value="food">Food</option>
+            <option value="activities">Activities</option>
+            <option value="shopping">Shopping / Others</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-grid-2">
+        <div class="form-row">
+          <label for="exp-amount" data-i18n="expAmount">Jumlah (MYR, 2 pax)</label>
+          <input id="exp-amount" name="amount" type="number" min="0" max="50000" step="0.5" required placeholder="0.00">
+        </div>
+        <div class="form-row">
+          <label for="exp-payer" data-i18n="expPayer">Dibayar oleh</label>
+          <select id="exp-payer" name="payer">
+            <option value="hafizul">Hafizul</option>
+            <option value="sani">Sani</option>
+            <option value="split">Kongsi Terus (50/50)</option>
+            <option value="unpaid">Belum Dibayar (Anggaran)</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-form-actions">
+        <button type="button" class="btn-secondary" data-close-dialog="expense-dialog" data-i18n="cancel">Batal</button>
+        <button type="submit" class="btn-primary" data-i18n="save">Simpan</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Toast feedback -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Hidden container populated ONLY during ?selftest=1 -->
+  <pre id="selftest-output" hidden></pre>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
