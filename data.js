@@ -18,9 +18,10 @@ window.YUNNAN_DATA = {
     travelers: ["Hafizul", "Sani"],
     pax: 2,
     defaultRates: { rmbToMyr: 0.65, thbToMyr: 0.13 },
-    sheetGrandTotal: 7155.0,
-    sheetPerPax: 3577.5,
-    sheetLandPerPax: 2122.0
+    sheetGrandTotal: 7485.0,
+    sheetPerPax: 3742.5,
+    sheetLandPerPax: 2287.0,
+    lastSynced: "29 Dec 2026 · 13:19 MYT"
   },
 
   i18n: {
@@ -353,18 +354,17 @@ window.YUNNAN_DATA = {
       ],
       hotel: {
         name: "Jiangye Chain Hotel (Kunming Station)",
-        altName: "Ramada Encore by Wyndham Kunming Guandu (~RM125/mlm)",
         status: "booked",
         paidBy: "Hafizul",
         totalPaid: 200,
         perNightNote: { bm: "Jarak jalan kaki ke Kunming Station (penting untuk tren 07:13 esok!) · DIBAYAR RM200 (RM100/pax)", en: "Walking distance to Kunming Station (ideal for 07:13 train!) · PAID RM200 (RM100/pax)" },
-        url: "https://my.trip.com/hotels/kunming-hotel-detail-110614228/ramada-encore-by-wyndham-kunming-guandu/"
+        url: "https://www.trip.com/w/H9bENSQhCX2"
       },
       colGNote: "Didi/Metro: RM25 · Hotel: RM100 · Makan: RM60 · e-SIM: RM70",
       links: [
         { label: "China Online Arrival Card (NIA)", url: "https://s.nia.gov.cn/ArrivalCardFillingPC/" },
         { label: "Video Halal Kunming (TikTok)", url: "https://www.tiktok.com/@bellapark1310/video/7491118505165638930" },
-        { label: "Trip.com · Ramada Encore Guandu", url: "https://my.trip.com/hotels/kunming-hotel-detail-110614228/ramada-encore-by-wyndham-kunming-guandu/" }
+        { label: "Trip.com · Jiangye Chain Hotel (KMG Stn)", url: "https://www.trip.com/w/H9bENSQhCX2" }
       ],
       specialAction: { id: "kunming-citywalk", label: { bm: "Lihat Pelan Kunming 1.5 Hari (Citywalk)", en: "View 1.5-Day Kunming Citywalk Plan" } },
       proTip: {
@@ -406,7 +406,7 @@ window.YUNNAN_DATA = {
       timeline: [
         { time: "06:20", title: { bm: "Berjalan ke Kunming Station (45 min sebelum)", en: "Arrive Kunming Station (45 min early)" }, detail: { bm: "Imbasan keselamatan X-ray beg. Tiada tiket kertas — guna pasport asal.", en: "X-ray luggage security. No paper ticket — scan original passport." } },
         { time: "07:13", title: { bm: "Bullet Train D8652 ➔ Dali (Tiba 09:08)", en: "Bullet Train D8652 ➔ Dali (Arr 09:08)" }, detail: { bm: "Simpan beg besar dalam bonet MPV charter sepanjang lawatan Dali.", en: "Store main luggage in charter MPV boot throughout the Dali tour." } },
-        { time: "09:20", title: { bm: "Private Tour Dali · Hentian 1: Santorini (理想邦)", en: "Dali Private Tour · Stop 1: Santorini (理想邦)" }, detail: { bm: "Pakej CNY 200/pax atau charter 5-seat ¥500 / 7-seat ¥600–800 (9j / 150km, lebih masa ¥50/jam). Tiba 10:00.", en: "CNY 200/pax or charter 5-seat ¥500 / 7-seat ¥600–800 (9h / 150km, overtime ¥50/hr). Reach 10:00." } },
+        { time: "09:20", title: { bm: "Private Tour Dali · Hentian 1: Santorini (理想邦)", en: "Dali Private Tour · Stop 1: Santorini (理想邦)" }, detail: { bm: "Pakej CNY 150/pax atau charter 5-seat ¥500 / 7-seat ¥600–800 (9j / 150km, lebih masa ¥50/jam). Tiba 10:00.", en: "CNY 150/pax or charter 5-seat ¥500 / 7-seat ¥600–800 (9h / 150km, overtime ¥50/hr). Reach 10:00." } },
         { time: "12:30", title: { bm: "Shuanglang Ancient Town (双廊古镇)", en: "Shuanglang Ancient Town (双廊古镇)" }, detail: { bm: "Pekan tepi tasik timur laut menghadap Gunung Cangshan. Rehat & makan tengah hari.", en: "Lakeside town facing Cangshan Mountain. Relaxing waterfront lunch stop." } },
         { time: "15:00", title: { bm: "Xizhou Bai Ethnic Traditional Village (喜洲古镇)", en: "Xizhou Bai Ethnic Village (喜洲古镇)" }, detail: { bm: "Seni bina halaman rumah etnik Bai klasik & roti leper segar Xizhou Baba.", en: "Traditional Bai courtyard architecture & freshly baked Xizhou Baba flatbread." } },
         { time: "17:00", title: { bm: "Dali Ancient City & Three Pagodas (Photo Stop)", en: "Dali Ancient City & Three Pagodas (Photo Stop)" }, detail: { bm: "Teroka South Gate, Foreigner Street waktu senja, kemudian pemandu hantar ke homestay.", en: "Explore South Gate & Foreigner Street at dusk, then transfer to lakeside homestay." } }
@@ -662,16 +662,16 @@ window.YUNNAN_DATA = {
         { slot: { bm: "Makan Malam", en: "Dinner" }, text: { bm: "Guoqiao Mixian Halal (清真过桥米线 — Cross-Bridge Rice Noodles) di Shuncheng, Kunming.", en: "Halal Guoqiao Mixian (清真过桥米线) in Shuncheng, Kunming." } }
       ],
       hotel: {
-        name: "HanTing Hotel (Kunming Nanping Laojie) / Atour Shuncheng",
+        name: "HanTing Hotel (Kunming Nanping Pedestrian Street Laojie)",
         status: "booked",
         paidBy: "Hafizul",
-        totalPaid: 480,
-        perNightNote: { bm: "HanTing RM196 / Atour ~RM200/mlm (rekod bayaran Hafizul: RM480 jumlah / RM240 seorang — semak jumlah malam atau caj naik taraf!)", en: "HanTing RM196 / Atour ~RM200/night (Hafizul's paid log: RM480 total / RM240 each — verify room type/upgrade!)" },
-        url: "https://www.trip.com/w/fgZ075XvBX2"
+        totalPaid: 400,
+        perNightNote: { bm: "RM196/mlm · DIBAYAR Hafizul RM400 jumlah (RM200/pax)", en: "RM196/night · PAID by Hafizul RM400 total (RM200/pax)" },
+        url: "https://www.trip.com/w/ggg0RG3gMX2"
       },
       colGNote: "Tren: RM185 · Didi/Metro: RM15 · Hotel: RM100 · Makan: RM65",
       links: [
-        { label: "Trip.com · HanTing Nanping Laojie", url: "https://www.trip.com/w/fgZ075XvBX2" },
+        { label: "Trip.com · HanTing Nanping Laojie", url: "https://www.trip.com/w/ggg0RG3gMX2" },
         { label: "Panduan Halal Shangri-La", url: "https://www.yunnanexploration.com/top-muslim-halal-food-restaurants-in-shangri-la.html" }
       ],
       proTip: {
@@ -754,39 +754,39 @@ window.YUNNAN_DATA = {
     }
   ],
 
-  /* Exact Budget Rows 30–37 from Google Sheet Tab 1 ("4 place") */
+  /* Exact Budget Rows 30–37 from Google Sheet Tab 1 ("4 place") — synced 29 Dec 2026 13:19 MYT */
   sheetBudgetRows: [
-    { day: 0, dateNote: "19/5/2027*", rawDate: "19/11/2026", place: "KL – Bangkok", flight: 1455.5, hotel: 150, transport: 120, food: 0, shopping: 0, activities: 250, remarks: "Cruise" },
-    { day: 1, dateNote: "20/5/2027*", rawDate: "20/11/2026", place: "Bangkok – Kunming", flight: 0, hotel: 100, transport: 80, food: 0, shopping: 0, activities: 0, remarks: "" },
-    { day: 2, dateNote: "21/5/2027*", rawDate: "21/04/2026", place: "Kunming – Dali (Train)", flight: 0, hotel: 150, transport: 312, food: 60, shopping: 0, activities: 0, remarks: "" },
-    { day: 3, dateNote: "22/5/2027*", rawDate: "22/04/2026", place: "Dali – Lijiang (Train)", flight: 0, hotel: 100, transport: 130, food: 60, shopping: 0, activities: 250, remarks: "Dali tour*" },
-    { day: 4, dateNote: "23/5/2027*", rawDate: "23/04/2026", place: "Lijiang (JDSM)", flight: 0, hotel: 100, transport: 50, food: 60, shopping: 0, activities: 660, remarks: "JDSM" },
-    { day: 5, dateNote: "24/5/2027*", rawDate: "24/04/2026", place: "Lijiang – Shangri-La", flight: 0, hotel: 100, transport: 0, food: 60, shopping: 0, activities: 342, remarks: "TLG" },
-    { day: 6, dateNote: "25/5/2027*", rawDate: "25/04/2026", place: "Shangri-La – Kunming (Train)", flight: 0, hotel: 240, transport: 600, food: 60, shopping: 0, activities: 100, remarks: "C644 1st" },
-    { day: 7, dateNote: "26/5/2027*", rawDate: "26/04/2026", place: "Kunming – KL", flight: 1455.5, hotel: 0, transport: 80, food: 30, shopping: 0, activities: 0, remarks: "" }
+    { day: 0, dateNote: "19/5/2027*", rawDate: "19/11/2027", place: "KL – Bangkok", flight: 1455.5, hotel: 150, transport: 120, food: 0, shopping: 0, activities: 250, remarks: "Cruise" },
+    { day: 1, dateNote: "20/5/2027*", rawDate: "20/11/2027", place: "Bangkok – Kunming", flight: 0, hotel: 100, transport: 80, food: 100, shopping: 0, activities: 0, remarks: "" },
+    { day: 2, dateNote: "21/5/2027*", rawDate: "21/04/2027", place: "Kunming – Dali (Train)", flight: 0, hotel: 150, transport: 312, food: 100, shopping: 0, activities: 250, remarks: "Dali tour" },
+    { day: 3, dateNote: "22/5/2027*", rawDate: "22/04/2027", place: "Dali – Lijiang (Train)", flight: 0, hotel: 100, transport: 130, food: 100, shopping: 0, activities: 0, remarks: "" },
+    { day: 4, dateNote: "23/5/2027*", rawDate: "23/04/2027", place: "Lijiang (JDSM)", flight: 0, hotel: 100, transport: 50, food: 100, shopping: 0, activities: 660, remarks: "JDSM" },
+    { day: 5, dateNote: "24/5/2027*", rawDate: "24/4/2027", place: "Lijiang – Shangri-La", flight: 0, hotel: 100, transport: 0, food: 100, shopping: 0, activities: 342, remarks: "TLG" },
+    { day: 6, dateNote: "25/5/2027*", rawDate: "25/4/2027", place: "Shangri-La – Kunming (Train)", flight: 0, hotel: 200, transport: 600, food: 100, shopping: 0, activities: 100, remarks: "C644 1st" },
+    { day: 7, dateNote: "26/5/2027*", rawDate: "26/4/2027", place: "Kunming – KL", flight: 1455.5, hotel: 0, transport: 80, food: 100, shopping: 0, activities: 0, remarks: "" }
   ],
 
-  /* Realistic Adjusted Additions (from Sheet1 + Brochure quotes) */
+  /* Realistic Adjusted Additions (from Sheet1 + Brochure quotes, delta +RM1,060 => RM8,545) */
   realisticAdjustments: [
     { day: 0, cat: "food", delta: 80, note: { bm: "Makan siang BKK & snek (2 pax — kosong dalam sheet)", en: "BKK lunch & snacks (2 pax — blank in sheet)" } },
-    { day: 1, cat: "food", delta: 120, note: { bm: "Makan halal Shuncheng + Yisongting (2 pax — kosong dalam sheet)", en: "Halal meals Shuncheng + Yisongting (2 pax — blank in sheet)" } },
-    { day: 2, cat: "food", delta: 70, note: { bm: "Tambah anggaran makan Dali (realistik RM130/2pax)", en: "Top up Dali halal food (realistic RM130/2pax)" } },
-    { day: 3, cat: "food", delta: 70, note: { bm: "Tambah anggaran makan Lijiang (realistik RM130/2pax)", en: "Top up Lijiang halal food (realistic RM130/2pax)" } },
+    { day: 1, cat: "food", delta: 30, note: { bm: "Tambah anggaran makan halal Shuncheng + Yisongting (RM130/2pax)", en: "Top up Shuncheng + Yisongting halal meals (RM130/2pax)" } },
+    { day: 2, cat: "food", delta: 30, note: { bm: "Tambah anggaran makan Dali (realistik RM130/2pax)", en: "Top up Dali halal food (realistic RM130/2pax)" } },
+    { day: 3, cat: "food", delta: 30, note: { bm: "Tambah anggaran makan Lijiang (realistik RM130/2pax)", en: "Top up Lijiang halal food (realistic RM130/2pax)" } },
     { day: 4, cat: "activities", delta: 172, note: { bm: "Brochure JDSM ¥600×2=RM780 + Buggy ¥80=RM52 vs sheet RM660", en: "JDSM brochure ¥600×2=RM780 + Buggy RM52 vs sheet RM660" } },
-    { day: 4, cat: "food", delta: 40, note: { bm: "RTE halal + makan malam (realistik RM100/2pax)", en: "Halal RTE + dinner (realistic RM100/2pax)" } },
+    { day: 4, cat: "food", delta: 40, note: { bm: "RTE halal + makan malam (realistik RM140/2pax)", en: "Halal RTE + dinner (realistic RM140/2pax)" } },
     { day: 5, cat: "activities", delta: 308, note: { bm: "Brochure TLG ¥420×2=RM546 + Eskalator ¥160=RM104 vs sheet RM342", en: "TLG brochure ¥420×2=RM546 + Escalator RM104 vs sheet RM342" } },
-    { day: 5, cat: "food", delta: 80, note: { bm: "Hotpot yak halal & teh mentega (realistik RM140/2pax)", en: "Halal yak hotpot & butter tea (realistic RM140/2pax)" } },
-    { day: 6, cat: "food", delta: 70, note: { bm: "Guoqiao Mixian & bekal tren (realistik RM130/2pax)", en: "Guoqiao Mixian & train snacks (realistic RM130/2pax)" } },
-    { day: 7, cat: "food", delta: 90, note: { bm: "Makan pagi & airport (realistik RM120/2pax)", en: "Breakfast & airport meal (realistic RM120/2pax)" } },
+    { day: 5, cat: "food", delta: 30, note: { bm: "Hotpot yak halal & teh mentega (realistik RM130/2pax)", en: "Halal yak hotpot & butter tea (realistic RM130/2pax)" } },
+    { day: 6, cat: "food", delta: 30, note: { bm: "Guoqiao Mixian & bekal tren (realistik RM130/2pax)", en: "Guoqiao Mixian & train snacks (realistic RM130/2pax)" } },
+    { day: 7, cat: "food", delta: 30, note: { bm: "Makan pagi & airport (realistik RM130/2pax)", en: "Breakfast & airport meal (realistic RM130/2pax)" } },
     { day: 7, cat: "shopping", delta: 280, note: { bm: "e-SIM Roaming (RM140) + Insurans Travel (RM140) untuk 2 pax", en: "e-SIM Roaming (RM140) + Travel Insurance (RM140) for 2 pax" } }
   ],
 
-  /* Exact Hafizul Paid Rows 45–48 from Google Sheet */
+  /* Exact Hafizul Paid Rows 45–48 from Google Sheet — synced 29 Dec 2026 13:19 MYT */
   defaultSplitItems: [
     { id: "spl-1", label: "Hotel Al Meroz (Bangkok, 19 Mei · 1M)", amount: 300, payer: "hafizul", day: 0, category: "hotel", lockedSheet: true },
-    { id: "spl-2", label: "Lijiang Hotel (22–24 Mei · 2M)", amount: 400, payer: "hafizul", day: 3, category: "hotel", lockedSheet: true },
-    { id: "spl-3", label: "Kunming 1 Hotel (20 Mei · 1M)", amount: 200, payer: "hafizul", day: 1, category: "hotel", lockedSheet: true },
-    { id: "spl-4", label: "Kunming 2 Hotel (25 Mei · 1M)", amount: 480, payer: "hafizul", day: 6, category: "hotel", lockedSheet: true }
+    { id: "spl-2", label: "Lanshan View Ancient Courtyard Hotel (22–24 Mei · 2M)", amount: 400, payer: "hafizul", day: 3, category: "hotel", lockedSheet: true },
+    { id: "spl-3", label: "Jiangye Chain Hotel (Kunming Station · 20 Mei · 1M)", amount: 200, payer: "hafizul", day: 1, category: "hotel", lockedSheet: true },
+    { id: "spl-4", label: "HanTing Hotel (Kunming Nanping Pedestrian Street Laojie · 25 Mei · 1M)", amount: 400, payer: "hafizul", day: 6, category: "hotel", lockedSheet: true }
   ],
 
   pendingHotels: [
@@ -887,49 +887,37 @@ window.YUNNAN_DATA = {
     }
   ],
 
-  /* 6 Verified Discrepancies Found During Our Cross-Check */
+  /* 5 Active Discrepancies (Updated after Google Sheet Sync — 29 Dec 2026) */
   discrepancies: [
     {
-      sev: "high",
-      title: { bm: "1. Tarikh Tidak Konsisten (2026 vs 2027 · Nov vs Apr vs Mei)", en: "1. Mismatched Dates (2026 vs 2027 · Nov vs Apr vs May)" },
-      detail: { bm: "Nama fail Google Sheet tertulis 'May 2026', jadual bajet baris 30–37 tertulis '19–20 Nov 2026' & '21–26 Apr 2026', manakala itinerari utama ialah 19–26 Mei 2027 (DISAHKAN: 19 Mei 2027 = Rabu, 26 Mei 2027 = Rabu!).", en: "Sheet filename says 'May 2026', budget rows 30–37 show 'Nov 2026' & 'Apr 2026', while main itinerary is 19–26 May 2027 (VERIFIED: 19 May 2027 = Wed, 26 May 2027 = Wed!)." },
-      fix: { bm: "App ini telah menyeragamkan semua tarikh kepada 19–26 Mei 2027. Kemas kini tajuk & baris 30–37 Google Sheet jika mahu.", en: "This app standardizes all dates to 19–26 May 2027. Update the Sheet title & rows 30–37 when convenient." }
+      sev: "medium",
+      title: { bm: "1. Bulan Tarikh Jadual Bajet Masih '11' & '04' (Tahun Sudah 2027)", en: "1. Budget Table Months Still Show '11' & '04' (Year Fixed to 2027)" },
+      detail: { bm: "Bagus — tajuk & tahun baris 30–37 sudah dikemas kini ke 2027! Namun bulan masih tertulis 19–20/11/2027 & 21–26/04/2027, sedangkan tarikh sebenar ialah 19–26 Mei 2027 (Rabu–Rabu).", en: "Great — Sheet title & rows 30–37 years are now 2027! Only the months still say 11/2027 & 04/2027 instead of 05/2027 (Wed–Wed)." },
+      fix: { bm: "App ini menyeragamkan semua tarikh kepada 19–26 Mei 2027. Tukar bulan ke /05/2027 dalam Google Sheet bila sempat.", en: "This app normalizes all dates to 19–26 May 2027. Update months to /05/2027 in Google Sheet when convenient." }
     },
     {
       sev: "high",
       title: { bm: "2. 2 Hotel Belum Ada Dalam Rekod Bayaran (Dali & Shangri-La)", en: "2. 2 Hotels Missing From Paid Tracker (Dali & Shangri-La)" },
-      detail: { bm: "Hafizul sudah bayar 4 hotel (Al Meroz RM300, Kunming 1 RM200, Lijiang RM400, Kunming 2 RM480 = RM1,380). Namun Dali (21 Mei · Huajian Lianju) & Shangri-La (24 Mei · Green Jade/Dujinimi) belum direkodkan!", en: "Hafizul paid 4 hotels (Al Meroz RM300, Kunming 1 RM200, Lijiang RM400, Kunming 2 RM480 = RM1,380). Dali (21 May) & Shangri-La (24 May) are NOT yet logged!" },
+      detail: { bm: "Hafizul sudah bayar 4 hotel: Al Meroz (RM300), Lanshan View Lijiang (RM400), Jiangye KMG1 (RM200) & HanTing KMG2 (RM400) = RM1,300. Dali (21 Mei · Huajian Lianju) & Shangri-La (24 Mei · Green Jade/Dujinimi) belum direkodkan!", en: "Hafizul paid 4 hotels: Al Meroz (RM300), Lanshan View Lijiang (RM400), Jiangye KMG1 (RM200) & HanTing KMG2 (RM400) = RM1,300. Dali (21 May) & Shangri-La (24 May) are NOT yet logged!" },
       fix: { bm: "Tempah segera sebelum kehabisan bilik (terutama Huajian Lianju rating 9.9/10 & bilik oksigen Shangri-La), kemudian tambah di tab Bajet.", en: "Book soon (especially 9.9/10 Huajian Lianju & oxygen-equipped Shangri-La room), then log via Budget tab." }
     },
     {
-      sev: "high",
-      title: { bm: "3. Bajet Makanan Terlalu Rendah (RM330 vs Realistik ~RM1,000)", en: "3. Food Budget Severely Underestimated (RM330 vs ~RM1,000)" },
-      detail: { bm: "Jumlah makan dalam jadual bajet hanya RM330 untuk 2 pax (H0 & H1 kosong; H2–H6 cuma RM60/hari untuk 2 orang!). Sheet1 anda sendiri menganggarkan RM900–RM1,100 untuk 2 pax.", en: "Budget table sums only RM330 for 2 pax (D0 & D1 blank; D2–D6 only RM60/day for two!). Your own Sheet1 estimates RM900–RM1,100 for 2 pax." },
-      fix: { bm: "Guna togol 'Bajet Realistik' di tab Bajet untuk melihat anggaran sebenar lengkap (RM8,535 untuk 2 pax / RM4,267.50 seorang).", en: "Use the 'Realistic Budget' toggle in Budget tab to see the exact adjusted total (RM8,535 for 2 pax / RM4,267.50 per person)." }
+      sev: "medium",
+      title: { bm: "3. Bajet Makanan Naik Ke RM700 (H0 Kosong · Realistik ~RM1,000)", en: "3. Food Budget Raised to RM700 (D0 Blank · Realistic ~RM1,000)" },
+      detail: { bm: "Kemas kini terbaru menaikkan makan dari RM330 → RM700 (RM100/hari untuk H1–H7)! Cuma makan tengah hari/snek H0 masih kosong, dan Sheet1 menganggarkan RM900–RM1,100 untuk 2 pax.", en: "Latest Sheet update raised food from RM330 → RM700 (RM100/day for D1–D7)! Only D0 lunch/snacks remain blank; Sheet1 estimates RM900–RM1,100 for 2 pax." },
+      fix: { bm: "Guna togol 'Bajet Realistik' di tab Bajet untuk melihat anggaran lengkap (RM8,545 untuk 2 pax / RM4,272.50 seorang).", en: "Use the 'Realistic Budget' toggle in Budget tab to view the full adjusted estimate (RM8,545 for 2 pax / RM4,272.50 per person)." }
     },
     {
       sev: "medium",
-      title: { bm: "4. Hari & Tren Tour Dali Tidak Selari (Tab 1 vs Tab 2 vs Bajet)", en: "4. Dali Tour Day & Train Mismatch (Tab 1 vs Tab 2 vs Budget)" },
-      detail: { bm: "Itinerari meletakkan Dali Private Tour pada H2 (21 Mei), tetapi bajet baris 33 meletakkan 'Dali tour RM250' pada H3 (22 Mei). Malah Tab 2 ('Day trip ') mengandaikan tren 18:20, bukan tren C319 jam 11:24!", en: "Itinerary runs Dali Private Tour on D2 (21 May), budget row 33 puts 'Dali tour RM250' on D3 (22 May), and Tab 2 assumes an 18:20 train instead of your 11:24 C319!" },
-      fix: { bm: "Jangan ikut masa Tab 2 untuk H3 jika naik tren 11:24! Banding laluan melalui butang 'Laluan Alternatif' di Hari 2.", en: "Do not follow Tab 2's 4 PM finish if keeping the 11:24 C319 train! Compare routes via Day 2 'Compare Alt Route'." }
-    },
-    {
-      sev: "medium",
-      title: { bm: "5. Beza Harga Pakej Brosur JDSM & TLG vs Jadual Bajet", en: "5. JDSM & TLG Brochure Pricing vs Budget Table" },
-      detail: { bm: "Jadual bajet baris 34–35 meletakkan JDSM RM660 & TLG RM342. Tetapi brosur 2-pax anda menunjukkan JDSM ¥600×2 = ¥1,200 (~RM780) + buggy RM52, dan TLG ¥420×2 = ¥840 (~RM546) + eskalator ¥80×2 (~RM104, harga naik 01/08/2026!).", en: "Budget rows 34–35 list JDSM RM660 & TLG RM342, whereas your 2-pax brochures quote JDSM ¥600×2 (~RM780) + buggy RM52, and TLG ¥420×2 (~RM546) + escalator ¥80×2 (~RM104, raised Aug 2026!)." },
-      fix: { bm: "Bezakan RM172 (JDSM) & RM308 (TLG) telah dimasukkan dalam mod 'Bajet Realistik'.", en: "Differences of +RM172 (JDSM) & +RM308 (TLG) are included in the 'Realistic Budget' toggle." }
+      title: { bm: "4. Brosur JDSM/TLG vs Bajet + Amaran Tab 2 (18:20 vs C319 11:24)", en: "4. JDSM/TLG Brochure Totals vs Budget + Tab 2 Train Mismatch" },
+      detail: { bm: "Bagus — Dali tour RM250 sudah dialihkan ke H2! Namun brosur 2-pax menunjukkan JDSM ¥600×2 (~RM780) + buggy RM52 vs sheet RM660, TLG ¥420×2 (~RM546) + eskalator RM104 vs sheet RM342, dan Tab 2 masih guna tren 18:20.", en: "Great — Dali tour RM250 is now on D2! However 2-pax brochures quote JDSM RM780 + buggy RM52 vs RM660, TLG RM546 + escalator RM104 vs RM342, and Tab 2 still assumes an 18:20 train." },
+      fix: { bm: "Perbezaan +RM172 (JDSM) & +RM308 (TLG) telah dimasukkan dalam mod 'Bajet Realistik'. Kekal ikut masa C319 (11:24) untuk H3.", en: "Differences of +RM172 (JDSM) & +RM308 (TLG) are included in 'Realistic Budget'. Stick to C319 (11:24) for D3." }
     },
     {
       sev: "info",
-      title: { bm: "6. Kelas Tren C644 (1st Class) vs Harga ¥283", en: "6. Train C644 Class (1st Class) vs Fare ¥283" },
-      detail: { bm: "H6 menyenaraikan 'C644 1st Class' bersama '¥283'. Harga ¥283 sebenarnya untuk 2nd Class — namun jadual bajet baris 36 anda (RM600 untuk 2 pax / RM300 seorang) sudah tepat untuk 1st Class!", en: "D6 lists 'C644 1st Class' alongside '¥283' (which is the 2nd Class fare) — good news: budget row 36 (RM600 for 2 pax) already matches 1st Class!" },
-      fix: { bm: "Tiada kejutan bajet — kekalkan RM600/2 pax jika pilih 1st Class untuk keselesaan 5j 28m.", en: "No budget shock — keep RM600/2 pax if choosing 1st Class comfort for the 5h 28m ride." }
-    },
-    {
-      sev: "medium",
-      title: { bm: "7. Angka Hotel Jadual Bajet (RM690) = Separuh Resit Bayaran (RM1,380)", en: "7. Sheet Budget Hotel Sum (RM690) Is Half of Paid Receipts (RM1,380)" },
-      detail: { bm: "4 hotel yang telah dibayar Hafizul (Al Meroz RM300 + KM1 RM200 + Lijiang RM400 + KM2 RM480) berjumlah RM1,380 (2 pax). Tetapi baris bajet 30, 31, 33, 34 & 36 hanya menjumlahkan RM690 (1 pax sahaja!) — tidak konsisten dengan penerbangan/makan yang menunjukkan jumlah 2 pax.", en: "The 4 hotels paid by Hafizul (Al Meroz RM300 + KM1 RM200 + Lijiang RM400 + KM2 RM480) total RM1,380 (2 pax), whereas budget rows 30, 31, 33, 34 & 36 sum only RM690 (1-pax share!), inconsistent with flight/food 2-pax rows." },
-      fix: { bm: "Jadual mengekalkan RM7,155 tepat seperti Sheet asal. Jika diselaraskan penuh 2 pax (+RM690 hotel), jumlah realistik menjadi RM9,225 (RM4,612.50/pax).", en: "Table keeps exact RM7,155 Sheet baseline. If normalized to full 2-pax hotel receipts (+RM690), realistic total rises to RM9,225 (RM4,612.50/pax)." }
+      title: { bm: "5. Angka Hotel Jadual (RM650) = Separuh Resit (RM1,300) & Nota C644", en: "5. Sheet Hotel Sum (RM650) Half of Receipts (RM1,300) & C644 Note" },
+      detail: { bm: "Baris bajet bagi 4 hotel yang sudah dibayar (H0:150, H1:100, H3:100, H4:100, H6:200) berjumlah RM650 (bahagian 1 pax), bukan RM1,300 (jumlah 2 pax). Juga H6 menyenaraikan C644 '1st Class' bersama harga 2nd Class ¥283 (bajet RM600/2pax sudah tepat untuk 1st Class).", en: "Budget rows for the 4 paid hotels (D0:150, D1:100, D3:100, D4:100, D6:200) sum to RM650 (1-pax share) vs RM1,300 (2-pax paid). Also D6 lists C644 '1st Class' alongside 2nd Class ¥283 (RM600/2pax budget already fits 1st Class)." },
+      fix: { bm: "App mengekalkan RM7,485 tepat seperti Sheet asal. Jika diselaraskan penuh 2 pax (+RM650 hotel), jumlah realistik menjadi RM9,195 (RM4,597.50/pax).", en: "App preserves exact RM7,485 Sheet baseline. Normalized to full 2-pax hotel receipts (+RM650), realistic total is RM9,195 (RM4,597.50/pax)." }
     }
   ],
 
@@ -946,7 +934,7 @@ window.YUNNAN_DATA = {
   /* DIY vs Workspace Quotation PDF Comparison */
   packageComparison: [
     { feature: { bm: "Pakej / Pelan", en: "Plan / Package" }, diy: "DIY Hafizul & Sani (2 Pax)", mana: "MANA Travel 7D6N PDF", tripcom: "Trip.com Halal PDF (73886799)" },
-    { feature: { bm: "Kos / Orang", en: "Cost / Person" }, diy: "RM3,577.50 (Sheet) · RM4,267.50 (Realistik)", mana: "4 pax: ¥5,420/¥4,570 · 6 pax: ¥4,260/¥3,740 (+RM720 single)", tripcom: "Ikut tarikh & hotel (darat sahaja)" },
+    { feature: { bm: "Kos / Orang", en: "Cost / Person" }, diy: "RM3,742.50 (Sheet) · RM4,272.50 (Realistik)", mana: "4 pax: ¥5,420/¥4,570 · 6 pax: ¥4,260/¥3,740 (+RM720 single)", tripcom: "Ikut tarikh & hotel (darat sahaja)" },
     { feature: { bm: "Tiket Penerbangan?", en: "Flights Included?" }, diy: "✅ Ya (KUL–BKK–KMG Pergi-Balik)", mana: "❌ Tidak (+~RM1,500+)", tripcom: "❌ Tidak" },
     { feature: { bm: "Shangri-La (3,200m)?", en: "Shangri-La Included?" }, diy: "✅ Ya (Napa Lake + Dukezong + Tren C644)", mana: "❌ Tidak (KMG–Dali–Lijiang–TLG)", tripcom: "❌ Tidak (ada Stone Forest & Blueberry)" },
     { feature: { bm: "Makanan Halal", en: "Halal Meals" }, diy: "✅ Pilihan penuh + BKK Halal Cruise", mana: "10 hidangan utama (¥50/hidangan)", tripcom: "Sarapan hotel sahaja (makan sendiri)" },
